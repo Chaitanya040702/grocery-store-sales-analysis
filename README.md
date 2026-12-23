@@ -1,5 +1,7 @@
 # blinkit_Sales_Analysis
 
+> **Data note:** this is a public practice dataset with the same structure as the Kaggle Big Mart sales data, framed here as Blinkit for the exercise. It is not real Blinkit company data.
+
 ## Table of Content
 
 - Project Overview
@@ -104,10 +106,5 @@
 
 ## References
 
-- Data Source: BlinkIT Grocery Sales Dataset (internal)
-
-- Tool: Microsoft Power BI for visualization
-
-- Documentation: Blinkit Business Model and Market Reports
-
-- Inspiration: Kaggle Big Mart dataset (similar structure)
+- Data source: public practice dataset (BlinkIT Grocery Data.xlsx in this repository), same structure as the Kaggle Big Mart sales dataset. Not real Blinkit company data.
+- Tool: Microsoft Power BI
