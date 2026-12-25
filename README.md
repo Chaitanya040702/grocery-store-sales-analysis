@@ -1,110 +1,57 @@
-# blinkit_Sales_Analysis
+# Grocery store sales: which stores sell more, and why
 
-> **Data note:** this is a public practice dataset with the same structure as the Kaggle Big Mart sales data, framed here as Blinkit for the exercise. It is not real Blinkit company data.
+A popular "Blinkit sales" practice file has a hidden problem: its Sales column isn't sales. This project proves it, goes back to the original data and answers the real question.
 
-## Table of Content
+![Dashboard](images/dashboard.png)
 
-- Project Overview
-- Project Goal
-- Data Source
-- Tools Used
-- Data Cleaning and Preparation
-- Data Analysis
-- Findings / Results
-- Recommendations
-- Limitations
-- References
+> Practice project on public data. Not Blinkit company data.
 
-## Project Overview
+**Interactive version:** download [`dashboard.html`](dashboard.html) and open it in a browser. Click any bar to filter.
 
-- This project involves a sales and customer behavior analysis for Blinkit, a leading online grocery delivery service. The dataset consists of grocery sales transactions across various outlets, including item details, outlet characteristics, and customer ratings.
+## The problem with the file
 
-## Project Goal
+The Blinkit-labelled file has the same 8,523 rows as the public Big Mart dataset. They were matched by product and store. In **99.9% of rows, "Sales" is the product's list price**. The real sales column was left out.
 
-- The primary objective is to analyze Blinkit’s grocery sales data to uncover patterns, trends, and factors influencing sales. The insights derived will help improve inventory decisions, marketing strategies, and outlet performance.
+So a dashboard on that file adds up price tags. That is why every store seemed to average about 141. The first version of this project made that mistake too.
 
-## Data Source
+## What the real sales show
 
-- File: BlinkIT Grocery Data.xlsx
+**Store format matters most.**
 
-- Contents: 8,523 records across 12 columns related to item characteristics, outlet information, and sales performance.
+| Store format | Stores | Sales per product listed | Units per product (estimate) |
+|---|---|---|---|
+| Supermarket Type3 | 1 | 3,694 | 26.6 |
+| Supermarket Type1 | 6 | 2,316 | 16.3 |
+| Supermarket Type2 | 1 | 1,995 | 13.9 |
+| Grocery store | 2 | 340 | 2.4 |
 
-- Columns include:
+**City tier is a false lead.** Tier 1 looks weakest, but only because one of its three stores is a small grocery store. Without it, Tier 1 (2,313 per product) is level with Tier 2 (2,324).
 
-1. Item Type, Fat Content, Weight, Visibility
-
-2. Outlet Type, Size, Location
-
-3. Sales figures and Customer Ratings
-   
-
-## Tools Used
-
-- Power BI: For building interactive dashboards and visual analytics.
-
-- Microsoft Excel: For initial data handling and structure.
-  
-
-## Data Cleaning and Preparation
-
-- Handled missing values in Item Weight (~17% missing).
-
-- Normalized inconsistent values in Item Fat Content (e.g., "low fat", "Low Fat", "LF" unified).
-
-- Verified data types and ensured numeric fields like Sales and Rating were correctly formatted.
-
-- Removed outliers in Item Visibility to improve accuracy in visual trends.
-  
-
-## Data Analysis
-
-- Sales Trends: Identified high and low-performing outlets by sales volume.
-
-- Outlet Comparison: Analyzed outlet size, location, and type to understand impact on performance.
-
-- Item Category Performance: Compared sales across item types (e.g., Dairy, Snacks, Beverages).
-
-- Rating Impact: Studied how customer ratings influence sales volume.
-
-- Year of Establishment: Analyzed outlet performance based on how long they’ve been operating.
-
--  KPI Dashboard Highlights (Total Sales, Average Rating, and Top-Selling Item Categories).
-
-
-## Findings / Results
-
-- Supermarket Type1 outlets showed the highest overall sales.
-
-- Tier 1 cities contributed significantly more to revenue than Tier 2 or 3.
-
-- Items with higher visibility and consistent ratings tend to sell better.
-
-- Certain categories like Dairy and Snacks outperformed others in both volume and revenue.
-
+**Higher prices don't reduce units.** Products under 70 sell about 15.1 units each, and products over 200 sell about 15.5. Sales per product rise with price.
 
 ## Recommendations
 
-- Focus marketing efforts on high-performing categories and Tier 1 cities.
+- Find out what the Type3 store does differently before copying it. It is only one store.
+- Judge stores by sales per product, because the grocery stores list about 40% fewer products.
+- Don't choose locations by city tier on this evidence.
 
-- Standardize item visibility through better online display and search optimization.
+## Limits
 
-- Improve underperforming outlets through localized promotions or operational changes.
+- Ten stores only. Type2 and Type3 results each describe a single store.
+- Units are estimated as sales ÷ list price.
+- There are no dates, costs or profit in the data.
 
-- Expand Supermarket Type1 model in new locations given its proven success.
+## Files
 
-- Enhance data collection for customer feedback to refine the rating system further.
+| Path | What it is |
+|---|---|
+| [`analysis.py`](analysis.py) | The check, the analysis and the dashboard |
+| [`data/`](data) | Both files: the Blinkit-labelled one and the original Big Mart data |
+| [`results/`](results) | Summary tables |
+| [`old-power-bi/`](old-power-bi) | The first Power BI version. It uses list prices as sales |
 
-  
-## Limitations
+Run it: `pip install -r requirements.txt`, then `python analysis.py`
 
-- Missing data in Item Weight might slightly skew product-specific conclusions.
+**Data:** Big Mart sales practice dataset (originally from Analytics Vidhya), from a [public copy](https://github.com/shivanshjayara/BigMart_Sales_Prediction).
 
-- Customer demographics and promotional data were not included.
-
-- Sales influenced by seasonal trends were not distinguished in this dataset.
-
-
-## References
-
-- Data source: public practice dataset (BlinkIT Grocery Data.xlsx in this repository), same structure as the Kaggle Big Mart sales dataset. Not real Blinkit company data.
-- Tool: Microsoft Power BI
+**Tools:** Python (pandas), HTML/JavaScript dashboard, Power BI (first version)
